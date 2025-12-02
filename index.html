@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang='en'>
+    <head>
+        <title>Homework #4: Custom Visualization Design - CSE 578 - Fall 2024</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="css/cdhawan.css">
+        <script src="https://d3js.org/d3.v7.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/d3-lasso@0.0.5/build/d3-lasso.min.js"></script>
+        <script src="js/cdhawan.js"></script>
+    </head>
+<body>
+    <h3><span class="good">Good</span> vs <span class="evil">Evil</span>: <span class="green">Who's Stronger?</span></h3>
+    <p>This interactive visualization employs a dual-layer radar chart combined with profile cards to compare attributes between Heroes and Villains. The visualization uses several marks and channels: points and lines form the radar chart's shape (marks), while area fills and color-coding (channels) represent each character's relative strengths across six attributes. The interaction design features hover states (hover over profile image to view changes) that highlight the selected character's attributes while de-emphasizing the opponent's. The dynamic color-coding of attribute labels (blue for hero advantage, red for villain advantage, green for equal values) serves as an additional visual channel for quick and intuitive comparison. The visualization also incorporates profile images and attribute listings that update based on dropdown selection, providing detailed numerical values alongside the visual representation.</p>
+    <p>This submission falls under the category of Modded Custom Visualization because it modifies and enhances the traditional radar chart by including modifications like: Dynamic attribute label coloring that shifts between blue, red, and green based on comparative values between characters; Interactive hover states that emphasize one character's data area while simultaneously de-emphasizing the other; Integration with synchronized profile cards that provide numerical context; and Dual-layer design that allows for simultaneous viewing of two datasets with semi-transparent overlays; rather than the traditional single-dataset display.</p>
+    <div class="main-container">
+        <!-- Hero Selection -->
+        <div class="selector-container hero-selector">
+            <label for="heroDropdown">Select a Superhero:</label>
+            <select id="heroDropdown" class="form-select"></select>
+            <img id="heroImage" class="superhero-image" src="" alt="Superhero Image">
+        </div>
+        <div id="heroTooltip" class="character-tooltip"></div>
+        <!-- Radar Chart -->
+        <div class="chart-container">
+            <div id="radarChart"></div>
+            <div class="tooltip" id="tooltip"></div>
+        </div>
+        <div id="villainTooltip" class="character-tooltip"></div>
+        <!-- Villain Selection -->
+        <div class="selector-container villain-selector">
+            <label for="villainDropdown">Select a Supervillain:</label>
+            <select id="villainDropdown" class="form-select"></select>
+            <img id="villainImage" class="superhero-image" src="" alt="Villain Image">
+        </div>
+    </div>
+</body>
+</html>
